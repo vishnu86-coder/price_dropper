@@ -1,0 +1,92 @@
+<html>
+<head>
+<title>PriceDropper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    background: url("https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    text-align: center;
+    font-family: Arial;
+}
+
+.container {
+    background: white;
+    width: 300px;
+    margin: 100px auto;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+h1 {
+    color: green;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+}
+
+button {
+    background: green;
+    color: white;
+    padding: 10px;
+    border: none;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>PriceDropper</h1>
+<h3>Smart Discount Calculator</h3>
+
+<p>Original Price:</p>
+<input type="number" id="price">
+
+<p>Discount Percentage:</p>
+<input type="number" id="discount">
+
+<br><br>
+
+<button onclick="CD()">Calculate Discount</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+function CD()
+{
+    let price = Number(document.getElementById("price").value);
+    let discount = Number(document.getElementById("discount").value);
+
+    if(price <= 0)
+    {
+        alert("Enter valid price");
+        return;
+    }
+
+    if(discount < 0 || discount > 100)
+    {
+        alert("Enter valid discount");
+        return;
+    }
+
+    let AD = (price * discount) / 100;
+    let FP = price - AD;
+
+    document.getElementById("result").innerText =
+    "Discount Amount: " + AD +
+    "\nFinal Price: " + FP;
+}
+
+</script>
+
+</body>
+</html>
